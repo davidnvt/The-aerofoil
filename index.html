@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Margaret Mahy | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .drag-drop-area {
+            margin-bottom: 20px;
+        }
+        .question-drag-row {
+            background: #ffffff;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            padding: 12px 15px;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .question-stem {
+            flex: 1;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #1f3e48;
+        }
+        .drop-zone {
+            min-width: 240px;
+            background: #f4f9fe;
+            border: 2px dashed #b9cfdf;
+            border-radius: 40px;
+            padding: 6px 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c6e5c;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .drop-zone.drag-over {
+            background: #e0f0ea;
+            border-color: var(--accent);
+        }
+        .drop-zone.has-value {
+            background: #eef5f2;
+            border: 2px solid var(--accent);
+            color: #1e5a48;
+        }
+        .drag-options-container {
+            background: #f0f5fc;
+            border-radius: 28px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        .drag-options-title {
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            color: #1f3e48;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drag-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .drag-option {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #dce5ed;
+            cursor: grab;
+            transition: 0.1s;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .drag-option:active {
+            cursor: grabbing;
+        }
+        .drag-option.dragging {
+            opacity: 0.5;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+        }
+        .yn-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .clear-drop {
+            font-size: 0.6rem;
+            background: none;
+            border: none;
+            color: #8aa9bc;
+            margin-left: 8px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            .drop-zone { min-width: 180px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-book"></i> The New Zealand writer Margaret Mahy</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - IELTS Reading</a>
+                <span class="badge-passage"><i class="fas fa-feather-alt"></i> Academic passage</span>
+            </div>
+        </div>
+        <p>In a career spanning some fifty years, Margaret Mahy has come to occupy a unique place in New Zealand writing with innovative fiction and original characterisation. In our solidly realist tradition, the linguistic fireworks of Mahy's children's fiction and the explorations of human behaviour at the heart of her supernatural teenage fiction stand gloriously alone. Mahy's clearest heir, I have always thought, is Elizabeth Knox - and maybe the true inheritance there is sheer singularity. Mahy, too, has ventured into imaginative territory unknown to other local writers. So it was with great pleasure that I visited Mahy recently at Governor's Bay home to talk about her new book. As with all journalists, she is generous to a fault with her time and attention; and, as always - despite her careful consideration of questions and thoughtful answers - I'm reminded she isn't truly comfortable making herself or her life the heart of any conversation.</p>
+        <p>Certainly, any consideration of the style of Mahy's novels and picture books throws up irresistible theories. As a writer committed to supporting herself through her art, she has seldom had the time for formal research. Rather, it has been a matter of going out and finding inspiration from her immediate environment: the writing on the side of a bus; a spelling mistake in a note to herself; the similarity between a cat and a fur hat. But despite these sometimes mundane origins, the settings for her stories are delightfully varied, as these books celebrate the dramatic plot twists and unpredictability of adventures on the high seas or in Antarctica, and also in quite unassuming places like the library or even down the back of a chair at home. Mahy has a lifelong affection for characters who are agents of upheaval and disturbance. Her junior and picture books are peppered with pirates, robbers and lions, though they appear alongside librarians, mothers and children, working against comfortable stereotype. Her fictions often have at their heart a young adult burdened with special powers, such as the ability to cast spells in order to transform their world in supernatural and fantastical ways. Another common feature is that, while the conclusions of her tales are usually predictable, they leave the reader feeling absolutely complete, the moral questions resulting from our hero's powers having been resolved.</p>
+        <p>Many of these themes can be found in her new novel, <em>The Magician of Hoad.</em> The book was begun more than 15 years ago and envisioned as an 'entire' fantasy - one set in a fully imagined world with detailed history and complex tribal inter-relationships, a classical hero quest at its heart. The story ballooned at one point to 800 pages and has been through at least two substantial rewrites. Now half its original size, it is a fascinating read - an adventure, a romance, and a gold mine of Mahy literary preoccupations.</p>
+        <p>The other splendid Mahy publication this year is a re-issue of <em>Bubble Trouble</em> in a now illustrated edition. This tongue-twister tale first appeared in 1991, was included in 100 New Zealand Poems (1993) and has been recited by Mahy at countless private and public functions. Perhaps more than any other work, <em>Bubble Trouble</em> is the Mahy that New Zealand children and their parents know so well, the rollicking story of a clown who serves up a joyous torrent of word play and unexpected rhyme.</p>
+        <p>Those connections are four or five deep now. I read <em>The Lion in the Meadow</em> in the School Journal in the late 1960s; my stepdaughter listened to <em>The Boy Who Was Followed Home</em> over and over in the 1970s; my own children sat very still mouthing <em>The Great White Man-Eating Shark</em> in the 80s and 90s; now in the 21st century, my grandchildren have heard <em>Down in the Dragon's Tongue, A Summery Saturday Morning</em> and <em>Dashing D</em> many times.</p>
+        <p>Of course, readers are important to any working writer, but Mahy's espousal of the act of reading goes beyond that: a book is not properly finished, she has often said, until it has been read, because a reader brings something important to the book. So, doubtless out of need to build a market - she's not ignorant of her popularity - but also out of genuine care for that other dynamic part of the author-reader relationship, Mahy has, until recently, kept up a punishing schedule of public appearances.</p>
+        <p>Private conversation with Mahy has always been a wild ride - marvellous, in the true sense of the world, the product of a hungry head and an infinite capacity to be astonished. She races away at one stage to consult an encyclopaedia for L M Montgomery's date of death, and speculates about the 'real' Montgomery, creator of the ever-popular <em>Anne of Green Gables</em>. Although I'd come to talk about her new book, I couldn't help but be captivated by her infectious curiosity.</p>
+        <p>A few years ago, the writer David Hill told a funny story. Though his writing was, he conceded, very different from Mahy's, he had been affected by her peculiarly alert way of looking at the world, particularly the mad, slippery life of language. Once, Hill said, in a motel room, a sign on a door caught his eye: 'This door is alarmed'. Mahy would like that, thought Hill. She would enjoy the comedy just below the surface of the formal warning; she would leap immediately to the possibilities for story and language play: 'Yes, and this window is concerned, this light fitting is irritated.' His story was a wonderful comment on Mahy's vision.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 27–31 YES / NO / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–31</div>
+                <div class="instruction-text">
+                    Do the following statements agree with the views of the writer? Write <strong>YES, NO, or NOT GIVEN</strong>.
+                </div>
+                <div id="yn-questions">
+                    <div class="question-block">
+                        <div class="question-text"><strong>27.</strong> Mahy explores the traditional themes of New Zealand literature.</div>
+                        <div class="yn-radio-group" data-q="27">
+                            <label><input type="radio" name="q27" value="YES"> Yes</label>
+                            <label><input type="radio" name="q27" value="NO"> No</label>
+                            <label><input type="radio" name="q27" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-27" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>28.</strong> Mahy's children's books have been more popular than her teenage books.</div>
+                        <div class="yn-radio-group" data-q="28">
+                            <label><input type="radio" name="q28" value="YES"> Yes</label>
+                            <label><input type="radio" name="q28" value="NO"> No</label>
+                            <label><input type="radio" name="q28" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-28" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>29.</strong> Mahy and Knox have sometimes criticized each other's work.</div>
+                        <div class="yn-radio-group" data-q="29">
+                            <label><input type="radio" name="q29" value="YES"> Yes</label>
+                            <label><input type="radio" name="q29" value="NO"> No</label>
+                            <label><input type="radio" name="q29" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-29" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>30.</strong> Mahy is welcoming to interviewers.</div>
+                        <div class="yn-radio-group" data-q="30">
+                            <label><input type="radio" name="q30" value="YES"> Yes</label>
+                            <label><input type="radio" name="q30" value="NO"> No</label>
+                            <label><input type="radio" name="q30" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-30" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>31.</strong> Mahy is at ease speaking about her experiences.</div>
+                        <div class="yn-radio-group" data-q="31">
+                            <label><input type="radio" name="q31" value="YES"> Yes</label>
+                            <label><input type="radio" name="q31" value="NO"> No</label>
+                            <label><input type="radio" name="q31" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-31" class="explanation-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 32–35 SUMMARY COMPLETION (DRAG & DROP) -->
+            <div class="quiz-card">
+                <div class="section-title">🔗 Questions 32–35</div>
+                <div class="instruction-text">
+                    <i class="fas fa-arrows-alt"></i> Complete the summary using the list of words/phrases <strong>A–I</strong>.<br>
+                    Drag and drop the correct option into each box. Each option can be used <strong>only once</strong>.
+                </div>
+                <div class="drag-drop-area" id="dragDropArea">
+                    <div class="question-drag-row" data-qid="32">
+                        <div class="question-stem"><strong>32.</strong> Mahy's determination to earn a living from writing has encouraged her to find the ideas for her work in ______ places.</div>
+                        <div class="drop-zone" data-for="32" data-value="">⬅️ Drag answer here</div>
+                    </div>
+                    <div class="question-drag-row" data-qid="33">
+                        <div class="question-stem"><strong>33.</strong> The stories themselves are set in locations that are ______ .</div>
+                        <div class="drop-zone" data-for="33" data-value="">⬅️ Drag answer here</div>
+                    </div>
+                    <div class="question-drag-row" data-qid="34">
+                        <div class="question-stem"><strong>34.</strong> Almost all of her books feature unruly people, and very often an adolescent who possesses ______ abilities.</div>
+                        <div class="drop-zone" data-for="34" data-value="">⬅️ Drag answer here</div>
+                    </div>
+                    <div class="question-drag-row" data-qid="35">
+                        <div class="question-stem"><strong>35.</strong> Finally, the endings of the stories tend to be ______ .</div>
+                        <div class="drop-zone" data-for="35" data-value="">⬅️ Drag answer here</div>
+                    </div>
+                </div>
+                <div class="drag-options-container">
+                    <div class="drag-options-title"><i class="fas fa-grip-vertical"></i> Options (A–I) – drag into boxes (each once):</div>
+                    <div class="drag-options" id="dragOptions">
+                        <div class="drag-option" draggable="true" data-value="A" data-text="A. disruptive and unpredictable">A. disruptive and unpredictable</div>
+                        <div class="drag-option" draggable="true" data-value="B" data-text="B. everyday">B. everyday</div>
+                        <div class="drag-option" draggable="true" data-value="C" data-text="C. loveable">C. loveable</div>
+                        <div class="drag-option" draggable="true" data-value="D" data-text="D. controversial">D. controversial</div>
+                        <div class="drag-option" draggable="true" data-value="E" data-text="E. exotic and ordinary">E. exotic and ordinary</div>
+                        <div class="drag-option" draggable="true" data-value="F" data-text="F. isolated">F. isolated</div>
+                        <div class="drag-option" draggable="true" data-value="G" data-text="G. unconfident">G. unconfident</div>
+                        <div class="drag-option" draggable="true" data-value="H" data-text="H. unsurprising but satisfying">H. unsurprising but satisfying</div>
+                        <div class="drag-option" draggable="true" data-value="I" data-text="I. magical">I. magical</div>
+                    </div>
+                </div>
+                <div id="exp-matching" class="explanation-box"></div>
+            </div>
+
+            <!-- QUESTIONS 36–40 MULTIPLE CHOICE -->
+            <div class="quiz-card">
+                <div class="section-title">📖 Questions 36–40</div>
+                <div class="instruction-text">Choose the correct letter <strong>A, B, C or D</strong>.</div>
+                <div class="question-block" id="q36-block">
+                    <div class="question-text"><strong>36.</strong> What does the writer say about <em>The Magician of Hoad</em>?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q36" value="A"> A. It is partly based on true history.</label>
+                        <label><input type="radio" name="q36" value="B"> B. It was restructured in the writing process.</label>
+                        <label><input type="radio" name="q36" value="C"> C. It is quite different from conventional stories.</label>
+                        <label><input type="radio" name="q36" value="D"> D. It does not reflect the usual themes of Mahy's work.</label>
+                    </div>
+                    <div id="exp-36" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q37-block">
+                    <div class="question-text"><strong>37.</strong> According to the writer, <em>Bubble Trouble</em></div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q37" value="A"> A. was first illustrated in 1991.</label>
+                        <label><input type="radio" name="q37" value="B"> B. is written in plain language.</label>
+                        <label><input type="radio" name="q37" value="C"> C. is an old favourite for many families.</label>
+                        <label><input type="radio" name="q37" value="D"> D. has not been read aloud by Mahy before.</label>
+                    </div>
+                    <div id="exp-37" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q38-block">
+                    <div class="question-text"><strong>38.</strong> The writer's purpose in the fifth paragraph is to</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q38" value="A"> A. show how Mahy's style has changed through generations.</label>
+                        <label><input type="radio" name="q38" value="B"> B. criticise Mahy's children's stories for being repetitive.</label>
+                        <label><input type="radio" name="q38" value="C"> C. describe how new media have changed entertainment.</label>
+                        <label><input type="radio" name="q38" value="D"> D. illustrate Mahy's popularity with generations of children.</label>
+                    </div>
+                    <div id="exp-38" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q39-block">
+                    <div class="question-text"><strong>39.</strong> According to the sixth paragraph, which of the following is true?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q39" value="A"> A. Readers sometimes do not finish Mahy's books.</label>
+                        <label><input type="radio" name="q39" value="B"> B. Mahy actively encourages feedback from readers.</label>
+                        <label><input type="radio" name="q39" value="C"> C. Readers are necessary in order to complete a book.</label>
+                        <label><input type="radio" name="q39" value="D"> D. Mahy does not realize how important she is to some readers.</label>
+                    </div>
+                    <div id="exp-39" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q40-block">
+                    <div class="question-text"><strong>40.</strong> What is the writer doing in the final paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q40" value="A"> A. illustrating Mahy's view of the world</label>
+                        <label><input type="radio" name="q40" value="B"> B. comparing Mahy with another writer</label>
+                        <label><input type="radio" name="q40" value="C"> C. correcting a misconception about Mahy</label>
+                        <label><input type="radio" name="q40" value="D"> D. suggesting reasons for Mahy's approach</label>
+                    </div>
+                    <div id="exp-40" class="explanation-box"></div>
+                </div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (based on passage analysis)
+    const CORRECT = {
+        q27: "NO", q28: "NOT GIVEN", q29: "NOT GIVEN", q30: "YES", q31: "NO",
+        q32: "B", q33: "E", q34: "I", q35: "H",
+        q36: "B", q37: "C", q38: "D", q39: "C", q40: "A"
+    };
+
+    let submitted = false;
+    let usedValues = new Set();
+
+    function updateUsedValues() {
+        usedValues.clear();
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            const val = zone.getAttribute('data-value');
+            if (val && val !== "") usedValues.add(val);
+        });
+    }
+
+    function clearDropZone(zone) {
+        if (submitted) return;
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal) usedValues.delete(oldVal);
+        zone.innerHTML = '⬅️ Drag answer here';
+        zone.setAttribute('data-value', '');
+        zone.classList.remove('has-value');
+        updateUsedValues();
+    }
+
+    function setDropZone(zone, letter, fullText) {
+        if (usedValues.has(letter) && zone.getAttribute('data-value') !== letter) {
+            alert(`Option ${letter} is already used for another question. Each answer can be used only once.`);
+            return false;
+        }
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal && oldVal !== letter) usedValues.delete(oldVal);
+        zone.innerHTML = `<strong>${letter}</strong> · ${fullText.substring(3)} <button class="clear-drop" title="Clear">✖</button>`;
+        zone.setAttribute('data-value', letter);
+        zone.classList.add('has-value');
+        usedValues.add(letter);
+        const clearBtn = zone.querySelector('.clear-drop');
+        if (clearBtn) clearBtn.addEventListener('click', (e) => { e.stopPropagation(); if(!submitted) clearDropZone(zone); });
+        return true;
+    }
+
+    // Drag & Drop
+    let draggedItem = null;
+    function handleDragStart(e) {
+        if (submitted) { e.preventDefault(); return false; }
+        draggedItem = this;
+        e.dataTransfer.setData('text/plain', JSON.stringify({ value: this.getAttribute('data-value'), text: this.innerText }));
+        e.dataTransfer.effectAllowed = 'copy';
+        this.classList.add('dragging');
+    }
+    function handleDragEnd(e) { if(this.classList) this.classList.remove('dragging'); document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over')); draggedItem = null; }
+    function handleDrop(e) {
+        e.preventDefault();
+        if (submitted) return;
+        const dropZone = e.currentTarget;
+        dropZone.classList.remove('drag-over');
+        let dragData;
+        try { dragData = JSON.parse(e.dataTransfer.getData('text/plain')); } catch(err) { return; }
+        if(!dragData) return;
+        setDropZone(dropZone, dragData.value, dragData.text);
+    }
+    function initDragDrop() {
+        document.querySelectorAll('.drag-option').forEach(el => {
+            el.setAttribute('draggable', 'true');
+            el.addEventListener('dragstart', handleDragStart);
+            el.addEventListener('dragend', handleDragEnd);
+        });
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+            zone.addEventListener('drop', handleDrop);
+        });
+        updateUsedValues();
+    }
+
+    function resetDragDrop() {
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.innerHTML = '⬅️ Drag answer here';
+            zone.setAttribute('data-value', '');
+            zone.classList.remove('has-value');
+        });
+        usedValues.clear();
+        updateUsedValues();
+    }
+
+    function getDragAnswer(qNumber) {
+        const zone = document.querySelector(`.drop-zone[data-for="${qNumber}"]`);
+        return zone ? zone.getAttribute('data-value') || "" : "";
+    }
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"), q31: getRadioValue("q31"),
+            q32: getDragAnswer(32), q33: getDragAnswer(33), q34: getDragAnswer(34), q35: getDragAnswer(35),
+            q36: getRadioValue("q36"), q37: getRadioValue("q37"), q38: getRadioValue("q38"), q39: getRadioValue("q39"), q40: getRadioValue("q40")
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            27: "Paragraph 1: Mahy's fiction 'stands gloriously alone' and ventures into 'territory unknown to other local writers' — she does NOT explore traditional themes. Correct: NO.",
+            28: "No comparison of popularity between children's and teenage books is made. NOT GIVEN.",
+            29: "Only mentions Knox as heir, no criticism mentioned. NOT GIVEN.",
+            30: "Paragraph 1: 'generous to a fault with her time and attention' → welcoming to interviewers. YES.",
+            31: "Paragraph 1: 'she isn't truly comfortable making herself or her life the heart of any conversation' → not at ease. NO.",
+            32: "Paragraph 2: finds inspiration from 'immediate environment' like bus writing, spelling mistakes → everyday places. B.",
+            33: "Paragraph 2: settings include 'high seas or Antarctica' and 'unassuming places like the library' → exotic and ordinary. E.",
+            34: "Paragraph 2: young adult burdened with 'special powers' such as casting spells → magical abilities. I.",
+            35: "Paragraph 2: 'conclusions are usually predictable' but 'leave the reader feeling absolutely complete' → unsurprising but satisfying. H.",
+            36: "Paragraph 3: 'through at least two substantial rewrites' and 'half its original size' → restructured in writing. B.",
+            37: "Paragraph 4: 'the Mahy that New Zealand children and their parents know so well' → old favourite for families. C.",
+            38: "Paragraph 5: author traces own family across decades reading Mahy → illustrates her popularity across generations. D.",
+            39: "Paragraph 6: 'a book is not properly finished until it has been read' → readers necessary to complete a book. C.",
+            40: "Final paragraph: David Hill's anecdote shows Mahy's playful, alert view of language and the world → illustrating her worldview. A."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = userAns === "" ? "(not answered)" : userAns;
+        return `<strong>${status}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+        for (let i = 27; i <= 31; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { expDiv.innerHTML = getExplanation(i, userAns, correct); expDiv.classList.add("show"); }
+        }
+        let matchHtml = `<strong>📌 Summary completion (32–35) results</strong><br>`;
+        let matchCorrect = 0;
+        for (let i = 32; i <= 35; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const isOk = (userAns === correct);
+            if (isOk) matchCorrect++;
+            totalScore += isOk ? 1 : 0;
+            matchHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'none'} → ${isOk ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+        }
+        const matchExp = document.getElementById("exp-matching");
+        if (matchExp) { matchExp.innerHTML = matchHtml + `<div style="margin-top:8px;">💡 Explanations: 32 everyday (B), 33 exotic and ordinary (E), 34 magical (I), 35 unsurprising but satisfying (H).</div>`; matchExp.classList.add("show"); }
+        for (let i = 36; i <= 40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) { expDiv.innerHTML = getExplanation(i, userAns, correct); expDiv.classList.add("show"); }
+        }
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        document.querySelectorAll('input[type="radio"], .drag-option, .drop-zone, .clear-drop, .btn-submit').forEach(el => { if(el.id !== "resetQuizBtn") { if(el.classList && el.classList.contains('drag-option')) el.setAttribute('draggable', 'false'); el.disabled = true; } });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 27; i <= 31; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        resetDragDrop();
+        const matchExp = document.getElementById("exp-matching");
+        if (matchExp) matchExp.classList.remove("show");
+        for (let i = 36; i <= 40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        document.querySelectorAll('.drag-option').forEach(el => { el.setAttribute('draggable', 'true'); el.disabled = false; });
+        document.querySelectorAll('.drop-zone, .clear-drop, input[type="radio"]').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+        usedValues.clear();
+        updateUsedValues();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initDragDrop();
+        document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+        document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+    });
+</script>
+</body>
+</html>
